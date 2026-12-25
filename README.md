@@ -49,3 +49,7 @@ The shared UI starts in `App.xaml.cs`, which opens `MainPage.xaml`.
 ## Xamarin support
 
 Microsoft ended support for Xamarin on May 1, 2024. Its successor is [.NET MAUI](https://learn.microsoft.com/dotnet/maui/), and Microsoft provides a [migration guide](https://learn.microsoft.com/dotnet/maui/migration/).
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
