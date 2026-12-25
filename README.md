@@ -1,54 +1,54 @@
 # UnitTesting
 
-A cross-platform mobile app for Android and iOS, built with C# and Xamarin.Forms.
+A cross-platform mobile app for Android and iOS, built with C# and .NET MAUI.
 
-> **Status:** early stage. The app is currently the default Xamarin.Forms template with a single welcome page. There are no unit tests yet.
+> **Status:** early stage. The app is currently a single welcome page, migrated from the default Xamarin.Forms template. There are no unit tests yet.
 
 ## Tech stack
 
 | | Version |
 |---|---|
-| Xamarin.Forms | 5.0.0.2196 |
-| Xamarin.Essentials | 1.7.0 |
-| Shared library | .NET Standard 2.0 |
-| Android | Minimum API 21 (5.0), target API 31 (12) |
-| iOS | Minimum 8.0 |
+| .NET SDK | 10.0.1xx (LTS), pinned in `global.json` |
+| .NET workload set | 10.0.108, pinned in `global.json` |
+| Android | Minimum API 21 (5.0), target API 36 (16) |
+| iOS | Minimum 15.0 |
 
 ## Project structure
 
 ```
 UnitTesting.sln
-UnitTesting/
-├── UnitTesting/           Shared code and XAML pages
-├── UnitTesting.Android/   Android app
-└── UnitTesting.iOS/       iOS app
+global.json                Pinned SDK and workload versions
+UnitTesting/UnitTesting/   App project: shared code and XAML pages
+├── Platforms/Android/     Android entry point and manifest
+├── Platforms/iOS/         iOS entry point and Info.plist
+└── Resources/             App icon and splash screen
 ```
 
-The shared UI starts in `App.xaml.cs`, which opens `MainPage.xaml`.
+`MauiProgram.cs` configures the app, and `App.xaml.cs` opens `MainPage.xaml`.
 
 ## Getting started
 
 ### Requirements
 
-- Visual Studio with the Xamarin mobile development tools
-- Android SDK Platform 31, for the Android app
-- A Mac with Xcode, for the iOS app
+- .NET 10 SDK, 10.0.116 or a later 10.0.1xx patch
+- JDK 21 and Android SDK Platform 36, for the Android app
+- A Mac with Xcode 26.3, for the iOS app
 
-### Run the app
+Each iOS workload needs a specific Xcode version. If you upgrade Xcode, update `workloadVersion` in `global.json` to a matching workload set.
 
-1. Clone the repository:
+### Build and run
 
-   ```sh
-   git clone https://github.com/matmss/UnitTesting.git
-   ```
+```sh
+git clone https://github.com/matmss/UnitTesting.git
+cd UnitTesting
+dotnet workload install maui-android maui-ios
 
-2. Open `UnitTesting.sln` in Visual Studio and restore the NuGet packages.
-3. Set `UnitTesting.Android` or `UnitTesting.iOS` as the startup project.
-4. Choose an emulator, simulator or device, then run.
+# Android, on a running emulator or connected device
+dotnet build UnitTesting/UnitTesting -t:Run -f net10.0-android
 
-## Xamarin support
-
-Microsoft ended support for Xamarin on May 1, 2024. Its successor is [.NET MAUI](https://learn.microsoft.com/dotnet/maui/), and Microsoft provides a [migration guide](https://learn.microsoft.com/dotnet/maui/migration/).
+# iOS simulator
+dotnet build UnitTesting/UnitTesting -t:Run -f net10.0-ios
+```
 
 ## License
 

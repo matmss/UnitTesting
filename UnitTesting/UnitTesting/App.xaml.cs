@@ -1,29 +1,15 @@
-﻿using System;
-using Xamarin.Forms;
-using Xamarin.Forms.Xaml;
-
 namespace UnitTesting
 {
     public partial class App : Application
     {
-        public App ()
+        public App()
         {
             InitializeComponent();
-
-            MainPage = new MainPage();
         }
 
-        protected override void OnStart ()
+        protected override Window CreateWindow(IActivationState? activationState)
         {
-        }
-
-        protected override void OnSleep ()
-        {
-        }
-
-        protected override void OnResume ()
-        {
+            return new Window(new MainPage());
         }
     }
 }
-
