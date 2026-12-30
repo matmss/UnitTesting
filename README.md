@@ -8,7 +8,7 @@ This project is a small, working base to build a mobile app on. It has the platf
 
 It currently shows a single static welcome page. It has no navigation, data or business logic.
 
-Despite the name, **the repository doesn't contain any unit tests yet**.
+The repository also has a small API test project, which is an example of testing a web API with NUnit and RestSharp. It calls the public [Swagger Petstore](https://petstore.swagger.io) API, not the app. **The app itself has no tests yet.**
 
 The app began as the Xamarin.Forms template and was moved to .NET MAUI after [Xamarin support ended](https://dotnet.microsoft.com/platform/support/policy/xamarin) in May 2024.
 
@@ -18,6 +18,8 @@ The app began as the Xamarin.Forms template and was moved to .NET MAUI after [Xa
 .
 ├── UnitTesting.sln
 ├── global.json                   Pinned .NET SDK and workload versions
+├── UnitTesting/UnitTesting.ApiTests/
+│   └── PetstoreTests.cs          Creates a pet in the Petstore API and reads it back
 └── UnitTesting/UnitTesting/      The app, a single MAUI project
     ├── UnitTesting.csproj        Target platforms, app IDs, version, icon and splash
     ├── MauiProgram.cs            Creates and configures the app
@@ -106,6 +108,16 @@ dotnet build UnitTesting/UnitTesting -t:Run -f net10.0-android
    ```
 
    The last command keeps running until you close the app.
+
+## Running the API tests
+
+These run directly on your computer, so you don't need an emulator or simulator. They do need an internet connection:
+
+```sh
+dotnet test UnitTesting/UnitTesting.ApiTests
+```
+
+The test creates a pet with a random ID, reads it back, checks its name and status, and then deletes it. The Petstore API is a shared demo service, so the test fails if the service is down.
 
 ## Making it your own
 
